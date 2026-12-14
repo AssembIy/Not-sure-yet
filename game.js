@@ -38,7 +38,7 @@
   }
   function save() {
     state.last = Date.now();
-    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ }
   }
 
   let state = load();
@@ -275,8 +275,13 @@
       case 'bizup': E.buyBizUpgrade(state, id, t.dataset.upId); break;
       case 'hq': E.buyHq(state, t.dataset.upId); break;
       case 'reset':
-        if (confirm('Erase all progress and start over?')) {
+        // Two taps instead of confirm(), which some embedded browsers block.
+        if (t.dataset.armed) {
           state = E.newState(); save(); screen = 'stand'; renderScreen();
+        } else {
+          t.dataset.armed = '1';
+          t.textContent = 'Tap again to erase everything';
+          setTimeout(() => { delete t.dataset.armed; t.textContent = 'Reset progress'; }, 3000);
         }
         return;
     }
