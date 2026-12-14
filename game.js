@@ -12,7 +12,7 @@
       return '$' + Math.floor(n).toLocaleString();
     }
     let i = 0;
-    while (n >= 1000 && i < SUFFIX.length - 1) { n /= 1000; i++; }
+    while (n >= 999.5 && i < SUFFIX.length - 1) { n /= 1000; i++; }
     const str = n >= 100 ? n.toFixed(0) : n >= 10 ? n.toFixed(1) : n.toFixed(2);
     return '$' + str.replace(/\.0+$|(\.\d*?)0+$/, '$1') + SUFFIX[i];
   }
