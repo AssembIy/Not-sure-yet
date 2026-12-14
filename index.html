@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1a14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Million Dollar Idle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="top">
+      <div class="cash-row">
+        <div>
+          <div class="label">Cash</div>
+          <div id="cash" class="cash">$0</div>
+        </div>
+        <div class="right">
+          <div class="label">Per second</div>
+          <div id="rate" class="rate">$0/s</div>
+        </div>
+      </div>
+      <div class="goal">
+        <div class="goal-bar"><div id="goal-fill"></div></div>
+        <div class="goal-text"><span id="goal-pct">0%</span> to $1,000,000</div>
+      </div>
+    </header>
+
+    <main id="screen"></main>
+
+    <nav id="nav"></nav>
+  </div>
+
+  <div id="modal" class="hidden">
+    <div class="modal-card">
+      <div id="modal-body"></div>
+      <button id="modal-btn" class="btn primary">OK</button>
+    </div>
+  </div>
+
+  <script src="economy.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

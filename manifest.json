@@ -1,0 +1,10 @@
+{
+  "name": "Million Dollar Idle",
+  "short_name": "Million",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1a14",
+  "theme_color": "#0f1a14",
+  "icons": []
+}
